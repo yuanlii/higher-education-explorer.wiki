@@ -1,5 +1,6 @@
 ## Compose Django in Docker
-reference [tutorial](https://docs.docker.com/compose/django/)
+- reference [tutorial](https://docs.docker.com/compose/django/)
+- [Docker compose official documentation](https://docs.docker.com/compose/)
 
 ### Add Dockerfile
 Create a new file called Dockerfile in your project directory.
