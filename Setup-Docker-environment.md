@@ -1,5 +1,5 @@
 ## Compose Django in Docker
-* reference [tutorial](https://docs.docker.com/compose/django/)
+reference [tutorial](https://docs.docker.com/compose/django/)
 
 ### Add Dockerfile
 Create a new file called Dockerfile in your project directory.
@@ -55,3 +55,26 @@ sudo docker-compose run web django-admin startproject composeexample .
 - includes two steps:
   - Build web images: Because the web image doesn’t exist yet, Compose builds it from the current directory, as specified by the build: . line in docker-compose.yml
   - Create a django app: Once the web service image is built, Compose runs it and executes the django-admin startproject command in the container. This command instructs Django to create a set of files and directories representing a Django project.
+
+### Connect db
+inside django project directory, edit settings.py:
+```
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'postgres',
+        'USER': 'postgres',
+        'HOST': 'db',
+        'PORT': 5432,
+    }
+}
+```
+- These settings are determined by the postgres Docker image specified in docker-compose.yml.
+
+### Run docker compose
+run this command from the top level directory for your project:
+```
+$ docker-compose up
+```
+- need to modify `allowed_hosts` in settings.py
+- the django app can be viewed from `http://localhost:8000`
