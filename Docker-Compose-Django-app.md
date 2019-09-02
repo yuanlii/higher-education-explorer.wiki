@@ -73,6 +73,7 @@ DATABASES = {
 - These settings are determined by the postgres Docker image specified in docker-compose.yml.
 
 ### Run docker compose
+Run docker-compose up and Compose starts and runs your entire app.
 run this command from the top level directory for your project:
 ```
 $ docker-compose up
