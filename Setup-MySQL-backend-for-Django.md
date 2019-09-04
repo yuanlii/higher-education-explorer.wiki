@@ -233,6 +233,22 @@ Running migrations:
 ```
 * Before migrate, needs to have a prepared database with all required tables first!
 
+migration might fail with error:
+```
+?: (corsheaders.E013) Origin 't' in CORS_ORIGIN_WHITELIST is missing  scheme or netloc
+        HINT: Add a scheme (e.g. https://) or netloc (e.g. example.com).
+```
+simply change settings.py in Django project folder by adding http://
+```
+CORS_ORIGIN_WHITELIST = (
+    # 'https://127.0.0.1:3000/'
+    'http://localhost:3000',
+    'http://localhost:8000',
+    'http://localhost:8080',
+)
+```
+
+
 ## Create Django superuser account
 Create a Django superuser account in order to access the Django administration site. Provide a username, email address, and password:
 ```
