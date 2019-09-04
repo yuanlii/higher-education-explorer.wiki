@@ -252,3 +252,5 @@ polls/
     tests.py
     views.py
 ```
+
+MySQL commands - [link](https://www.pantz.org/software/mysql/mysqlcommands.html)
