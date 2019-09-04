@@ -226,3 +226,29 @@ Running migrations:
 ```
 * Before migrate, needs to have a prepared database with all required tables first!
 
+## Create Django superuser account
+Create a Django superuser account in order to access the Django administration site. Provide a username, email address, and password:
+```
+(venv) $ python manage.py createsuperuser
+Username (leave blank to use 'arwhyte'):
+Email address: arwhyte@umich.edu
+Password:
+Password (again):
+Superuser created successfully.
+```
+## Create the Django tutorial polls app
+```
+(venv) $ python manage.py startapp polls
+```
+the project will have the following structure:
+```
+polls/
+    __init__.py
+    admin.py
+    apps.py
+    migrations/
+        __init__.py
+    models.py
+    tests.py
+    views.py
+```
