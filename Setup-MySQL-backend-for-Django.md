@@ -172,6 +172,12 @@ The run_mysql_script.py features the following arguments:
 
 
 __Running the script__:
+Run run_mysql_script.py as follows, tailoring the *.yaml and *.sql file paths as necessary:
+```
+(venv) $ python3 run_mysql_script.py -c ./path/to/config/file/*.yaml -p ./path/to/sql/script/*.sql
+```
+
+This script can populate database with configuration set up at yaml file, and create required tables for our own need.
 
 
 ## TODO: Connect Django to MySQL
