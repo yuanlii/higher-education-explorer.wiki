@@ -1,5 +1,5 @@
 参考tutorial - [SI664 docs](https://github.com/arwhyte/SI664-docs/blob/master/install/mac-brew_python_django_mysql-install.md#mysqluser)
-- [Si664 Django app - heritage sites code base](https://github.com/umsi-arwhyte/heritagesites/blob/master/mysite/settings.py)
+- Si664 Django app: heritage sites - [code base](https://github.com/umsi-arwhyte/heritagesites/blob/master/mysite/settings.py)
 
 ## Set up MySQL
 
