@@ -146,3 +146,10 @@ DATABASES = {
     }
 }
 ```
+
+## TODO: Prepare database in Mysql
+
+## TODO: Connect Django to MySQL
+- migrate database to Django 
+
+
