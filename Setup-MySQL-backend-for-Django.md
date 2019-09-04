@@ -151,8 +151,78 @@ DATABASES = {
 
 python run_mysql_script.py - [reference: SI664](https://github.com/arwhyte/SI664-scripts/blob/master/scripts/run_mysql_script.py)
 
+### Create a .yaml configuration file
+Create a .yaml configuration file. The run_mysql_script.py script reads this file in order to retrieve the database connection settings. Add the following database connection settings to your .yaml file. Make sure you set the user and passwd variables to the correct values.
+```
+mysql:
+  host: localhost
+  port: [yer port number, typically 3306]
+  user: [yer MySQL user]
+  passwd: [yer MySQL user password]
+  db: unesco_heritage_sites
+  local_infile: True
+```
+
+__Script arguments__:
+The run_mysql_script.py features the following arguments:
+
+-h, --help (show this help message and exit)
+-c, --config (path to config file)
+-p, --path (path to script)
+
+
+__Running the script__:
+
 
 ## TODO: Connect Django to MySQL
 - migrate database to Django 
+```
+$ cd ~/Development/repos/github/arwhyte/django_tutorial
+$ source venv/bin/activate
+(venv) $ python manage.py migrate
+```
 
+if error exists:
+```
+...
+django.core.exceptions.ImproperlyConfigured
+Did you install mysqlclient?
+```
+The error is due to Django's failure to locate the runtime library libmysqlclient.21.dylib (or an earlier version if using MySQL 5.x). This is due to the Mac OS System Itegrity Protection (SIP) which blocks write access to certain system directories such as /usr. Writing to /usr/local is however permitted.
+
+
+solution:
+Check /usr/local/mysql/lib and confirm that you have the same named lib files and open a new terminal session and create the symbolic links (ln -s source_file sym_link) using sudo:
+```
+$ sudo ln -s /usr/local/mysql/lib/libmysqlclient.21.dylib /usr/local/lib/libmysqlclient.21.dylib
+$ sudo ln -s /usr/local/mysql/lib/libssl.1.0.0.dylib /usr/local/lib/libssl.1.0.0.dylib
+$ sudo ln -s /usr/local/mysql/lib/libcrypto.1.0.0.dylib /usr/local/lib/libcrypto.1.0.0.dylib
+$ sudo ln -s /usr/local/mysql/lib /usr/local/mysql/lib/mysql
+```
+
+Now that the sym links in place, return to your Django terminal session and reissue the migrate command.
+
+```
+(venv) $ python manage.py migrate
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, polls, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying polls.0001_initial... OK
+  Applying sessions.0001_initial... OK
+```
+* Before migrate, needs to have a prepared database with all required tables first!
 
