@@ -1,0 +1,1 @@
+参考tutorial - [SI664 docs](https://github.com/arwhyte/SI664-docs/blob/master/install/mac-brew_python_django_mysql-install.md#mysqluser)
