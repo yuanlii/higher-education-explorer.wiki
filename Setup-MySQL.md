@@ -123,3 +123,26 @@ quick
 ```
 
 after configuration, need to restart mysql server from  Apple System Preferences MySQL Preference Pane.
+
+## Install the Python mysqlclient Connector
+cd to project directory, and install mysqlclient using pip:
+```
+$ cd ~/Development/repos/github/arwhyte/django_tutorial
+$ source venv/bin/activate
+$ pip3 install mysqlclient
+```
+
+## Update settings.py
+inside Django project directory, edit settings.py:
+```
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'polls',
+        'USER': '<YER USER>',
+        'OPTIONS': {
+            'read_default_file': '/etc/mysql/my.cnf',
+        },
+    }
+}
+```
