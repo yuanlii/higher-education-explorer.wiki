@@ -179,6 +179,7 @@ Run run_mysql_script.py as follows, tailoring the *.yaml and *.sql file paths as
 
 This script can populate database with configuration set up at yaml file, and create required tables for our own need.
 
+After this step, you have the populated database locally on mySQL !!
 
 ## TODO: Connect Django to MySQL
 - migrate database to Django 
