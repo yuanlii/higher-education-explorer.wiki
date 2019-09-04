@@ -149,6 +149,9 @@ DATABASES = {
 
 ## TODO: Prepare database in Mysql
 
+python run_mysql_script.py - [reference: SI664](https://github.com/arwhyte/SI664-scripts/blob/master/scripts/run_mysql_script.py)
+
+
 ## TODO: Connect Django to MySQL
 - migrate database to Django 
 
