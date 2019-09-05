@@ -8,3 +8,4 @@ might encountered error, try below commands:
 pip install psycopg2-binary
 ```
 
+
