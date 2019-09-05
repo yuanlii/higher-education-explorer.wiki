@@ -14,7 +14,7 @@ pip install psycopg2-binary
 
 Go inside Heoku:
 - add on -> add heroku postgres;
-- create a new app in heroku, copy the info of the app to add to settings.py in Django app locally
+- create a new app in heroku, copy the info of the app (inside `settings`) to add to settings.py in Django app locally
 
 for example, inside settings.py:
 ```
