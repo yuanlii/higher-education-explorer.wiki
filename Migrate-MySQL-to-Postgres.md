@@ -9,3 +9,6 @@ pip install psycopg2-binary
 ```
 
 
+```
+./manage.py dumpdata > hahahahaha.json
+```
